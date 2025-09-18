@@ -1,6 +1,10 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
+import { ClerkProvider } from "@clerk/nextjs";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { AppSidebar } from "./home/_components/AppSidebar";
+import Navbar from "./home/_components/Navbar";
+import { Toaster } from "@/components/ui/sonner"
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -18,12 +22,28 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
-    </html>
+    <ClerkProvider>
+      <html lang="en">
+        <body
+          className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        >
+              {children}
+            <Toaster position="top-center"
+              richColors
+              toastOptions={{
+                style: {
+                  background: "#B6F500",   
+                  color: "white",
+                  fontSize: "14px",
+                  fontWeight: "500",
+                  borderRadius: "10px",
+                  padding: "12px 16px",
+                  border: "1px solid #374151", 
+                },
+                className: "shadow-lg", 
+              }} />
+        </body>
+      </html>
+    </ClerkProvider>
   );
 }
